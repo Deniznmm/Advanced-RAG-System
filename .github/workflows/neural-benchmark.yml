@@ -1,0 +1,38 @@
+name: Neural benchmark
+
+# Runs the benchmark with real neural embedders and cross-encoder rerankers on a CPU runner,
+# then commits the results to benchmarks/results_neural/. Trigger it from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[neural,stores]"
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('configs/benchmark_neural.yaml') }}
+      - name: Run neural benchmark
+        run: scholarrag benchmark --config configs/benchmark_neural.yaml
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/results_neural
+          git commit -m "Update neural benchmark results" || echo "No changes"
+          git push

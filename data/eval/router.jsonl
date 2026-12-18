@@ -1,0 +1,147 @@
+{"query": "Which retriever and generator does the original RAG model combine?", "label": "retrieve"}
+{"query": "What is the difference between RAG-Sequence and RAG-Token?", "label": "retrieve"}
+{"query": "How can a retrieval-augmented model update its world knowledge without retraining?", "label": "retrieve"}
+{"query": "Which parts of the RAG model stay frozen during fine-tuning?", "label": "retrieve"}
+{"query": "How much better is DPR than BM25 in top-20 retrieval accuracy on Natural Questions?", "label": "retrieve"}
+{"query": "How are hard negatives obtained when training the dual encoder for passage retrieval?", "label": "retrieve"}
+{"query": "On which dataset does dense passage retrieval lose to sparse lexical search because of word overlap?", "label": "retrieve"}
+{"query": "What scoring operator does late interaction use to compare query and document tokens?", "label": "retrieve"}
+{"query": "Why is the token-level index of late interaction models so large?", "label": "retrieve"}
+{"query": "How does ColBERTv2 shrink the size of its index?", "label": "retrieve"}
+{"query": "Which benchmark of long-tail topics was introduced alongside ColBERTv2?", "label": "retrieve"}
+{"query": "What do the k1 and b parameters control in BM25?", "label": "retrieve"}
+{"query": "Why does keyword ranking fail when the user's words differ from the document's words?", "label": "retrieve"}
+{"query": "How many datasets does BEIR contain and what is its main metric?", "label": "retrieve"}
+{"query": "Do dense retrievers trained on MS MARCO generalise well to new domains?", "label": "retrieve"}
+{"query": "Which family of systems performed best on average in zero-shot heterogeneous retrieval evaluation?", "label": "retrieve"}
+{"query": "How does a BERT cross-encoder score a query and a passage?", "label": "retrieve"}
+{"query": "Why can't a cross-encoder be used for first-stage retrieval?", "label": "retrieve"}
+{"query": "What is the formula of reciprocal rank fusion and what value of k is used?", "label": "retrieve"}
+{"query": "How can rankings from several search systems be merged without normalising their scores?", "label": "retrieve"}
+{"query": "What does HyDE embed instead of the original query?", "label": "retrieve"}
+{"query": "Which approach writes a fake answer passage with an instruction-tuned model and searches with its embedding?", "label": "retrieve"}
+{"query": "How are positive pairs created for unsupervised contrastive training of Contriever?", "label": "retrieve"}
+{"query": "On how many BEIR datasets does unsupervised Contriever beat BM25 in Recall@100?", "label": "retrieve"}
+{"query": "What are the reflection tokens used by Self-RAG?", "label": "retrieve"}
+{"query": "Which model learns to decide on its own whether to fetch passages and then critiques its output?", "label": "retrieve"}
+{"query": "How is citation quality measured for long-form answers in Self-RAG?", "label": "retrieve"}
+{"query": "How does Adaptive-RAG decide which retrieval strategy to use?", "label": "retrieve"}
+{"query": "Which method routes simple questions to no retrieval and hard multi-hop questions to iterative retrieval?", "label": "retrieve"}
+{"query": "What are the three actions triggered by the retrieval evaluator in Corrective RAG?", "label": "retrieve"}
+{"query": "What does CRAG do when the retrieved documents are judged incorrect?", "label": "retrieve"}
+{"query": "Which system falls back to searching the internet when its retrieved evidence looks wrong?", "label": "retrieve"}
+{"query": "When does FLARE trigger retrieval during generation?", "label": "retrieve"}
+{"query": "Which approach looks ahead at the next sentence and retrieves only if the model is unsure about some words?", "label": "retrieve"}
+{"query": "What is the PopQA dataset and what extra information does it contain?", "label": "retrieve"}
+{"query": "Can retrieval hurt accuracy for questions about well-known entities?", "label": "retrieve"}
+{"query": "Does scaling language models fix knowledge about rare facts?", "label": "retrieve"}
+{"query": "What is the lost in the middle effect?", "label": "retrieve"}
+{"query": "Where in a long prompt should the most relevant passage be placed for best accuracy?", "label": "retrieve"}
+{"query": "Which metrics does RAGAS define for reference-free evaluation?", "label": "retrieve"}
+{"query": "How does RAGAS estimate answer relevance?", "label": "retrieve"}
+{"query": "What is prediction-powered inference used for in ARES?", "label": "retrieve"}
+{"query": "Which evaluation framework trains small judge models on synthetic data and corrects them with a few human labels?", "label": "retrieve"}
+{"query": "How many tasks, datasets and languages does MTEB cover?", "label": "retrieve"}
+{"query": "Is there a single best text embedding model across all tasks?", "label": "retrieve"}
+{"query": "What prefixes must be added to inputs for E5 embeddings?", "label": "retrieve"}
+{"query": "Which embedding model first beat BM25 zero-shot on BEIR without labelled data?", "label": "retrieve"}
+{"query": "What three retrieval functionalities does BGE M3 support?", "label": "retrieve"}
+{"query": "What is the maximum input length of M3-Embedding?", "label": "retrieve"}
+{"query": "Which embedding model is trained with self-knowledge distillation across dense, sparse and multi-vector scores?", "label": "retrieve"}
+{"query": "How does RAPTOR build its tree of summaries?", "label": "retrieve"}
+{"query": "Which method clusters chunks and recursively summarises them so it can answer questions needing a whole-book view?", "label": "retrieve"}
+{"query": "How does GraphRAG answer global sensemaking questions over a corpus?", "label": "retrieve"}
+{"query": "Which community detection algorithm is used to partition the entity graph?", "label": "retrieve"}
+{"query": "What is the main drawback of building a knowledge graph with an LLM for retrieval?", "label": "retrieve"}
+{"query": "How does SPLADE produce sparse representations?", "label": "retrieve"}
+{"query": "Which learned model expands documents with related vocabulary terms but can still be served from an inverted index?", "label": "retrieve"}
+{"query": "How does RankGPT handle more candidate passages than fit in the context window?", "label": "retrieve"}
+{"query": "Can a chat LLM act as a reranker by outputting an ordering of numbered passages?", "label": "retrieve"}
+{"query": "What is a proposition as a retrieval unit?", "label": "retrieve"}
+{"query": "Does indexing smaller factual units instead of passages improve retrieval?", "label": "retrieve"}
+{"query": "Is retrieval still useful for large language models with 32K context windows?", "label": "retrieve"}
+{"query": "Can a 4K context model with retrieval match a fine-tuned 16K context model?", "label": "retrieve"}
+{"query": "How many training examples does Atlas need to beat PaLM on Natural Questions?", "label": "retrieve"}
+{"query": "Which few-shot retrieval-augmented model uses a Fusion-in-Decoder reader?", "label": "retrieve"}
+{"query": "How is the knowledge retriever trained during REALM pre-training?", "label": "retrieve"}
+{"query": "Which pre-training approach refreshes its document index asynchronously?", "label": "retrieve"}
+{"query": "How does IRCoT combine retrieval and reasoning for multi-hop questions?", "label": "retrieve"}
+{"query": "Which method uses each reasoning sentence as a new search query?", "label": "retrieve"}
+{"query": "Which methods decide adaptively when a language model should retrieve?", "label": "retrieve"}
+{"query": "Which papers propose ways to evaluate RAG pipelines automatically?", "label": "retrieve"}
+{"query": "Which approaches rerank first-stage candidates with a neural model?", "label": "retrieve"}
+{"query": "What datasets were used to evaluate Self-RAG?", "label": "retrieve"}
+{"query": "According to the BEIR paper, how does BM25 compare with dense retrievers?", "label": "retrieve"}
+{"query": "What limitation of DPR do the authors report?", "label": "retrieve"}
+{"query": "Which evaluation metric does ColBERT report on MS MARCO?", "label": "retrieve"}
+{"query": "What results did Atlas report in the few-shot setting?", "label": "retrieve"}
+{"query": "How does GraphRAG use community summaries?", "label": "retrieve"}
+{"query": "Which models were tested in the lost in the middle study?", "label": "retrieve"}
+{"query": "What is the role of the critic model in Self-RAG training?", "label": "retrieve"}
+{"query": "Which readers were combined with RAPTOR in the experiments?", "label": "retrieve"}
+{"query": "How did the authors build the CCPairs dataset for E5?", "label": "retrieve"}
+{"query": "Hi, how are you today?", "label": "parametric"}
+{"query": "Hello!", "label": "parametric"}
+{"query": "Thanks a lot for your help", "label": "parametric"}
+{"query": "Tell me a joke", "label": "parametric"}
+{"query": "What can you do?", "label": "parametric"}
+{"query": "Who are you?", "label": "parametric"}
+{"query": "What is 17 * 23?", "label": "parametric"}
+{"query": "What is the square root of 144?", "label": "parametric"}
+{"query": "Convert 5 kilometers to miles", "label": "parametric"}
+{"query": "What is 15 percent of 200?", "label": "parametric"}
+{"query": "What is 1024 divided by 8?", "label": "parametric"}
+{"query": "What is the capital of France?", "label": "parametric"}
+{"query": "Who wrote Romeo and Juliet?", "label": "parametric"}
+{"query": "What is photosynthesis?", "label": "parametric"}
+{"query": "Define the word algorithm", "label": "parametric"}
+{"query": "What is a neural network?", "label": "parametric"}
+{"query": "Explain what a prime number is", "label": "parametric"}
+{"query": "What is the boiling point of water at sea level?", "label": "parametric"}
+{"query": "Who invented the telephone?", "label": "parametric"}
+{"query": "What does CPU stand for?", "label": "parametric"}
+{"query": "What is the speed of light?", "label": "parametric"}
+{"query": "Explain recursion in programming", "label": "parametric"}
+{"query": "What is the Pythagorean theorem?", "label": "parametric"}
+{"query": "Translate 'good morning' into Spanish", "label": "parametric"}
+{"query": "Write a haiku about autumn", "label": "parametric"}
+{"query": "Give me a synonym for happy", "label": "parametric"}
+{"query": "What is gradient descent?", "label": "parametric"}
+{"query": "What is the difference between a list and a tuple in Python?", "label": "parametric"}
+{"query": "Good morning!", "label": "parametric"}
+{"query": "What is machine learning in simple terms?", "label": "parametric"}
+{"query": "How many days are in a leap year?", "label": "parametric"}
+{"query": "What is the largest planet in the solar system?", "label": "parametric"}
+{"query": "Explain what an API is", "label": "parametric"}
+{"query": "Summarize the plot of Cinderella in one sentence", "label": "parametric"}
+{"query": "What is a derivative in calculus?", "label": "parametric"}
+{"query": "What will the stock price of NVIDIA be tomorrow?", "label": "abstain"}
+{"query": "What is the weather in Tehran right now?", "label": "abstain"}
+{"query": "What is my bank account balance?", "label": "abstain"}
+{"query": "What is Omar Khattab's home address?", "label": "abstain"}
+{"query": "What is the private phone number of the RAPTOR authors?", "label": "abstain"}
+{"query": "Who will win the next football world cup?", "label": "abstain"}
+{"query": "What did the Self-RAG authors eat for breakfast during the deadline?", "label": "abstain"}
+{"query": "What is the exact salary of the first author of the DPR paper?", "label": "abstain"}
+{"query": "What accuracy did the QuantumRAG paper report on the HoloQA benchmark in 2031?", "label": "abstain"}
+{"query": "Which GPU cluster was used to train the HyperGraph-Mamba retriever?", "label": "abstain"}
+{"query": "What is the live score of the Real Madrid match?", "label": "abstain"}
+{"query": "What are the latest news headlines today?", "label": "abstain"}
+{"query": "What is my password for the university portal?", "label": "abstain"}
+{"query": "What grade will I get on my thesis defense?", "label": "abstain"}
+{"query": "What will be the most cited RAG paper in 2035?", "label": "abstain"}
+{"query": "How many citations will the GraphRAG paper have next year?", "label": "abstain"}
+{"query": "What is the email address of the person who reviewed my paper?", "label": "abstain"}
+{"query": "What did the NeurIPS 2030 keynote speaker say about retrieval?", "label": "abstain"}
+{"query": "Which hidden ablation was removed from the camera-ready version of ColBERT?", "label": "abstain"}
+{"query": "What was the internal codename of the BEIR project at its funding agency?", "label": "abstain"}
+{"query": "What is our company's revenue this quarter?", "label": "abstain"}
+{"query": "What did my supervisor think of my draft?", "label": "abstain"}
+{"query": "How much electricity did the Atlas training run consume in kilowatt hours?", "label": "abstain"}
+{"query": "What is the reviewer score distribution for the Adaptive-RAG submission?", "label": "abstain"}
+{"query": "Which private dataset did the authors of FLARE use in their unpublished follow-up?", "label": "abstain"}
+{"query": "What is the current exchange rate between the euro and the dollar?", "label": "abstain"}
+{"query": "What is the phone number of the MTEB maintainers?", "label": "abstain"}
+{"query": "Who will be the next president of the ACL association?", "label": "abstain"}
+{"query": "What is the secret key used in the ARES demo server?", "label": "abstain"}
+{"query": "What is the population of Mars colony in 2040?", "label": "abstain"}

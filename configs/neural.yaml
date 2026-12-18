@@ -1,0 +1,29 @@
+# Production-grade configuration with current open models.
+#   pip install "scholarrag[all]"   and   ollama pull qwen3:8b   (or set OPENAI_API_KEY / ANTHROPIC_API_KEY)
+chunking:
+  strategy: section
+  params: {chunk_size: 1200, overlap: 150}
+
+retrieval:
+  mode: hybrid
+  embedder: st:qwen3-embedding-0.6b     # alternatives: st:bge-m3, st:e5-large-v2, openai:text-embedding-3-large
+  vector_store: qdrant                   # set vector_store_params.url for a Qdrant server
+  vector_store_params: {}
+  fusion: rrf
+  candidate_k: 100
+  top_k: 6
+
+reranker:
+  model: ce:bge-reranker-v2-m3           # alternatives: ce:gte-reranker-modernbert-base, llm
+  candidate_k: 40
+
+router:
+  enabled: true
+  train_data: data/eval/router.jsonl
+  use_llm_probe: true                    # adds the LLM self-knowledge probe as a router feature
+
+llm:
+  provider: ollama                       # or: openai | anthropic | vllm | openrouter
+  model: qwen3:8b
+  temperature: 0.0
+  max_tokens: 1000

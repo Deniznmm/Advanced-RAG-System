@@ -1,0 +1,4 @@
+config,status,accuracy,f1[abstain],f1[parametric],f1[retrieve],macro_f1,name,retrieval_calls_saved
+router:always-retrieve,ok,0.5578,0.0,0.0,0.7162,0.2387,always-retrieve,0.0
+router:rule-cascade,ok,0.8776,0.7869,0.8571,0.9202,0.8548,rule-cascade,0.449
+router:learned-logreg (5-fold CV),ok,0.9116,0.8125,0.8529,0.9753,0.8802,learned-logreg (5-fold CV),0.4558

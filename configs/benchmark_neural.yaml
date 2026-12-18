@@ -1,0 +1,39 @@
+# Neural benchmark (CPU-friendly models). Used by the "Neural benchmark" GitHub Actions workflow.
+corpus: data/corpus/papers.jsonl
+qa: data/eval/qa.jsonl
+router_data: data/eval/router.jsonl
+output_dir: benchmarks/results_neural
+top_k: 10
+
+defaults:
+  chunker: section
+  chunker_params: {chunk_size: 900, overlap: 120}
+  embedder: st:bge-small-en-v1.5
+
+experiments:
+  embeddings:
+    - lsa
+    - st:all-minilm-l6-v2
+    - st:bge-small-en-v1.5
+    - st:e5-large-v2
+    - st:gte-modernbert-base
+    - st:bge-m3
+    - st:qwen3-embedding-0.6b
+  retrieval:
+    - {name: bm25, mode: bm25}
+    - {name: dense-bge-small, mode: dense}
+    - {name: hybrid-rrf, mode: hybrid, fusion: rrf}
+    - {name: hybrid-dbsf, mode: hybrid, fusion: dbsf, alpha: 0.5}
+    - {name: convex alpha=0.3, mode: hybrid, fusion: convex, alpha: 0.3}
+    - {name: convex alpha=0.5, mode: hybrid, fusion: convex, alpha: 0.5}
+    - {name: convex alpha=0.7, mode: hybrid, fusion: convex, alpha: 0.7}
+  rerankers:
+    - none
+    - lexical
+    - ce:ms-marco-minilm-l6
+    - ce:bge-reranker-base
+    - ce:bge-reranker-v2-m3
+    - ce:gte-reranker-modernbert-base
+  rerank_candidates: 30
+  router: true
+  router_folds: 5

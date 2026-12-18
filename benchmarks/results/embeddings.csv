@@ -1,0 +1,8 @@
+config,status,dim,evidence@1,evidence@3,evidence@5,hit@1,hit@10,hit@3,hit@5,index_ms,latency_p50_ms,latency_p95_ms,map@10,mrr@10,name,ndcg@10,ndcg@10[lexical],ndcg@10[paraphrase],passage_mrr@10,reason,recall@1,recall@10,recall@3,recall@5
+emb:hashing,ok,1024,0.6806,0.8611,0.9306,0.7639,0.9861,0.9306,0.9722,14.2177,0.0661,0.0963,0.8483,0.8544,hashing,0.882,0.9315,0.7995,0.7833,,0.7569,0.9711,0.9144,0.9502
+emb:lsa,ok,61,0.8333,0.9722,0.9861,0.9306,1.0,0.9722,0.9861,45.4001,0.8727,1.0603,0.947,0.9572,lsa,0.9615,0.9836,0.9248,0.9086,,0.9074,0.9919,0.9537,0.9711
+st:all-minilm-l6-v2,skipped,,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use neural embedders,,,,
+st:bge-small-en-v1.5,skipped,,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use neural embedders,,,,
+st:e5-large-v2,skipped,,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use neural embedders,,,,
+st:bge-m3,skipped,,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use neural embedders,,,,
+st:qwen3-embedding-0.6b,skipped,,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use neural embedders,,,,

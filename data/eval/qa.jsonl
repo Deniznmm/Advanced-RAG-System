@@ -1,0 +1,72 @@
+{"qid": "q000", "query": "Which retriever and generator does the original RAG model combine?", "relevant": ["lewis2020rag"], "answer": "bart", "type": "lexical"}
+{"qid": "q001", "query": "What is the difference between RAG-Sequence and RAG-Token?", "relevant": ["lewis2020rag"], "answer": "rag-token", "type": "lexical"}
+{"qid": "q002", "query": "How can a retrieval-augmented model update its world knowledge without retraining?", "relevant": ["lewis2020rag"], "answer": "index", "type": "paraphrase"}
+{"qid": "q003", "query": "Which parts of the RAG model stay frozen during fine-tuning?", "relevant": ["lewis2020rag"], "answer": "frozen", "type": "lexical"}
+{"qid": "q004", "query": "How much better is DPR than BM25 in top-20 retrieval accuracy on Natural Questions?", "relevant": ["karpukhin2020dpr"], "answer": "78", "type": "lexical"}
+{"qid": "q005", "query": "How are hard negatives obtained when training the dual encoder for passage retrieval?", "relevant": ["karpukhin2020dpr"], "answer": "bm25", "type": "lexical"}
+{"qid": "q006", "query": "On which dataset does dense passage retrieval lose to sparse lexical search because of word overlap?", "relevant": ["karpukhin2020dpr"], "answer": "squad", "type": "paraphrase"}
+{"qid": "q007", "query": "What scoring operator does late interaction use to compare query and document tokens?", "relevant": ["khattab2020colbert"], "answer": "maxsim", "type": "lexical"}
+{"qid": "q008", "query": "Why is the token-level index of late interaction models so large?", "relevant": ["khattab2020colbert", "santhanam2022colbertv2"], "answer": "vector", "type": "paraphrase"}
+{"qid": "q009", "query": "How does ColBERTv2 shrink the size of its index?", "relevant": ["santhanam2022colbertv2"], "answer": "residual", "type": "lexical"}
+{"qid": "q010", "query": "Which benchmark of long-tail topics was introduced alongside ColBERTv2?", "relevant": ["santhanam2022colbertv2"], "answer": "lotte", "type": "lexical"}
+{"qid": "q011", "query": "What do the k1 and b parameters control in BM25?", "relevant": ["robertson2009bm25"], "answer": "saturat", "type": "lexical"}
+{"qid": "q012", "query": "Why does keyword ranking fail when the user's words differ from the document's words?", "relevant": ["robertson2009bm25"], "answer": "vocabulary mismatch", "type": "paraphrase"}
+{"qid": "q013", "query": "How many datasets does BEIR contain and what is its main metric?", "relevant": ["thakur2021beir"], "answer": "ndcg@10", "type": "lexical"}
+{"qid": "q014", "query": "Do dense retrievers trained on MS MARCO generalise well to new domains?", "relevant": ["thakur2021beir"], "answer": "generalise poorly", "type": "lexical"}
+{"qid": "q015", "query": "Which family of systems performed best on average in zero-shot heterogeneous retrieval evaluation?", "relevant": ["thakur2021beir"], "answer": "re-ranking", "type": "paraphrase"}
+{"qid": "q016", "query": "How does a BERT cross-encoder score a query and a passage?", "relevant": ["nogueira2019monobert"], "answer": "concatenated", "type": "lexical"}
+{"qid": "q017", "query": "Why can't a cross-encoder be used for first-stage retrieval?", "relevant": ["nogueira2019monobert"], "answer": "forward pass", "type": "paraphrase"}
+{"qid": "q018", "query": "What is the formula of reciprocal rank fusion and what value of k is used?", "relevant": ["cormack2009rrf"], "answer": "60", "type": "lexical"}
+{"qid": "q019", "query": "How can rankings from several search systems be merged without normalising their scores?", "relevant": ["cormack2009rrf"], "answer": "rank", "type": "paraphrase"}
+{"qid": "q020", "query": "What does HyDE embed instead of the original query?", "relevant": ["gao2023hyde"], "answer": "hypothetical", "type": "lexical"}
+{"qid": "q021", "query": "Which approach writes a fake answer passage with an instruction-tuned model and searches with its embedding?", "relevant": ["gao2023hyde"], "answer": "hypothetical", "type": "paraphrase"}
+{"qid": "q022", "query": "How are positive pairs created for unsupervised contrastive training of Contriever?", "relevant": ["izacard2022contriever"], "answer": "cropping", "type": "lexical"}
+{"qid": "q023", "query": "On how many BEIR datasets does unsupervised Contriever beat BM25 in Recall@100?", "relevant": ["izacard2022contriever"], "answer": "11", "type": "lexical"}
+{"qid": "q024", "query": "What are the reflection tokens used by Self-RAG?", "relevant": ["asai2024selfrag"], "answer": "isrel", "type": "lexical"}
+{"qid": "q025", "query": "Which model learns to decide on its own whether to fetch passages and then critiques its output?", "relevant": ["asai2024selfrag"], "answer": "retrieve token", "type": "paraphrase"}
+{"qid": "q026", "query": "How is citation quality measured for long-form answers in Self-RAG?", "relevant": ["asai2024selfrag"], "answer": "citation precision", "type": "lexical"}
+{"qid": "q027", "query": "How does Adaptive-RAG decide which retrieval strategy to use?", "relevant": ["jeong2024adaptiverag"], "answer": "classifier", "type": "lexical"}
+{"qid": "q028", "query": "Which method routes simple questions to no retrieval and hard multi-hop questions to iterative retrieval?", "relevant": ["jeong2024adaptiverag"], "answer": "multi-step", "type": "paraphrase"}
+{"qid": "q029", "query": "What are the three actions triggered by the retrieval evaluator in Corrective RAG?", "relevant": ["yan2024crag"], "answer": "ambiguous", "type": "lexical"}
+{"qid": "q030", "query": "What does CRAG do when the retrieved documents are judged incorrect?", "relevant": ["yan2024crag"], "answer": "web search", "type": "lexical"}
+{"qid": "q031", "query": "Which system falls back to searching the internet when its retrieved evidence looks wrong?", "relevant": ["yan2024crag"], "answer": "web search", "type": "paraphrase"}
+{"qid": "q032", "query": "When does FLARE trigger retrieval during generation?", "relevant": ["jiang2023flare"], "answer": "probability", "type": "lexical"}
+{"qid": "q033", "query": "Which approach looks ahead at the next sentence and retrieves only if the model is unsure about some words?", "relevant": ["jiang2023flare"], "answer": "threshold", "type": "paraphrase"}
+{"qid": "q034", "query": "What is the PopQA dataset and what extra information does it contain?", "relevant": ["mallen2023popqa"], "answer": "popularity", "type": "lexical"}
+{"qid": "q035", "query": "Can retrieval hurt accuracy for questions about well-known entities?", "relevant": ["mallen2023popqa"], "answer": "popular", "type": "paraphrase"}
+{"qid": "q036", "query": "Does scaling language models fix knowledge about rare facts?", "relevant": ["mallen2023popqa"], "answer": "long tail", "type": "paraphrase"}
+{"qid": "q037", "query": "What is the lost in the middle effect?", "relevant": ["liu2024lostmiddle"], "answer": "u-shaped", "type": "lexical"}
+{"qid": "q038", "query": "Where in a long prompt should the most relevant passage be placed for best accuracy?", "relevant": ["liu2024lostmiddle"], "answer": "beginning", "type": "paraphrase"}
+{"qid": "q039", "query": "Which metrics does RAGAS define for reference-free evaluation?", "relevant": ["es2024ragas"], "answer": "faithfulness", "type": "lexical"}
+{"qid": "q040", "query": "How does RAGAS estimate answer relevance?", "relevant": ["es2024ragas"], "answer": "generating questions", "type": "lexical"}
+{"qid": "q041", "query": "What is prediction-powered inference used for in ARES?", "relevant": ["saadfalcon2024ares"], "answer": "confidence intervals", "type": "lexical"}
+{"qid": "q042", "query": "Which evaluation framework trains small judge models on synthetic data and corrects them with a few human labels?", "relevant": ["saadfalcon2024ares"], "answer": "ppi", "type": "paraphrase"}
+{"qid": "q043", "query": "How many tasks, datasets and languages does MTEB cover?", "relevant": ["muennighoff2023mteb"], "answer": "112", "type": "lexical"}
+{"qid": "q044", "query": "Is there a single best text embedding model across all tasks?", "relevant": ["muennighoff2023mteb"], "answer": "no single", "type": "paraphrase"}
+{"qid": "q045", "query": "What prefixes must be added to inputs for E5 embeddings?", "relevant": ["wang2022e5"], "answer": "passage:", "type": "lexical"}
+{"qid": "q046", "query": "Which embedding model first beat BM25 zero-shot on BEIR without labelled data?", "relevant": ["wang2022e5"], "answer": "first model", "type": "lexical"}
+{"qid": "q047", "query": "What three retrieval functionalities does BGE M3 support?", "relevant": ["chen2024bgem3"], "answer": "multi-vector", "type": "lexical"}
+{"qid": "q048", "query": "What is the maximum input length of M3-Embedding?", "relevant": ["chen2024bgem3"], "answer": "8192", "type": "lexical"}
+{"qid": "q049", "query": "Which embedding model is trained with self-knowledge distillation across dense, sparse and multi-vector scores?", "relevant": ["chen2024bgem3"], "answer": "self-knowledge distillation", "type": "lexical"}
+{"qid": "q050", "query": "How does RAPTOR build its tree of summaries?", "relevant": ["sarthi2024raptor"], "answer": "gaussian mixture", "type": "lexical"}
+{"qid": "q051", "query": "Which method clusters chunks and recursively summarises them so it can answer questions needing a whole-book view?", "relevant": ["sarthi2024raptor"], "answer": "recursive", "type": "paraphrase"}
+{"qid": "q052", "query": "How does GraphRAG answer global sensemaking questions over a corpus?", "relevant": ["edge2024graphrag"], "answer": "community", "type": "lexical"}
+{"qid": "q053", "query": "Which community detection algorithm is used to partition the entity graph?", "relevant": ["edge2024graphrag"], "answer": "leiden", "type": "lexical"}
+{"qid": "q054", "query": "What is the main drawback of building a knowledge graph with an LLM for retrieval?", "relevant": ["edge2024graphrag"], "answer": "expensive", "type": "paraphrase"}
+{"qid": "q055", "query": "How does SPLADE produce sparse representations?", "relevant": ["formal2021splade"], "answer": "log-saturation", "type": "lexical"}
+{"qid": "q056", "query": "Which learned model expands documents with related vocabulary terms but can still be served from an inverted index?", "relevant": ["formal2021splade"], "answer": "inverted index", "type": "paraphrase"}
+{"qid": "q057", "query": "How does RankGPT handle more candidate passages than fit in the context window?", "relevant": ["sun2023rankgpt"], "answer": "sliding window", "type": "lexical"}
+{"qid": "q058", "query": "Can a chat LLM act as a reranker by outputting an ordering of numbered passages?", "relevant": ["sun2023rankgpt"], "answer": "permutation", "type": "paraphrase"}
+{"qid": "q059", "query": "What is a proposition as a retrieval unit?", "relevant": ["chen2024densex"], "answer": "atomic", "type": "lexical"}
+{"qid": "q060", "query": "Does indexing smaller factual units instead of passages improve retrieval?", "relevant": ["chen2024densex"], "answer": "proposition", "type": "paraphrase"}
+{"qid": "q061", "query": "Is retrieval still useful for large language models with 32K context windows?", "relevant": ["xu2024retrievallong"], "answer": "32k", "type": "lexical"}
+{"qid": "q062", "query": "Can a 4K context model with retrieval match a fine-tuned 16K context model?", "relevant": ["xu2024retrievallong"], "answer": "4k", "type": "lexical"}
+{"qid": "q063", "query": "How many training examples does Atlas need to beat PaLM on Natural Questions?", "relevant": ["izacard2023atlas"], "answer": "64", "type": "lexical"}
+{"qid": "q064", "query": "Which few-shot retrieval-augmented model uses a Fusion-in-Decoder reader?", "relevant": ["izacard2023atlas"], "answer": "fusion-in-decoder", "type": "lexical"}
+{"qid": "q065", "query": "How is the knowledge retriever trained during REALM pre-training?", "relevant": ["guu2020realm"], "answer": "masked language", "type": "lexical"}
+{"qid": "q066", "query": "Which pre-training approach refreshes its document index asynchronously?", "relevant": ["guu2020realm"], "answer": "asynchronous", "type": "paraphrase"}
+{"qid": "q067", "query": "How does IRCoT combine retrieval and reasoning for multi-hop questions?", "relevant": ["trivedi2023ircot"], "answer": "chain-of-thought", "type": "lexical"}
+{"qid": "q068", "query": "Which method uses each reasoning sentence as a new search query?", "relevant": ["trivedi2023ircot"], "answer": "query", "type": "paraphrase"}
+{"qid": "q069", "query": "Which methods decide adaptively when a language model should retrieve?", "relevant": ["asai2024selfrag", "jeong2024adaptiverag", "jiang2023flare", "mallen2023popqa"], "answer": "retriev", "type": "paraphrase"}
+{"qid": "q070", "query": "Which papers propose ways to evaluate RAG pipelines automatically?", "relevant": ["es2024ragas", "saadfalcon2024ares"], "answer": "faithfulness", "type": "paraphrase"}
+{"qid": "q071", "query": "Which approaches rerank first-stage candidates with a neural model?", "relevant": ["nogueira2019monobert", "sun2023rankgpt", "khattab2020colbert"], "answer": "rank", "type": "paraphrase"}

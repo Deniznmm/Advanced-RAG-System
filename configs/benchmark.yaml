@@ -1,0 +1,59 @@
+# ScholarRAG benchmark configuration.
+# Every experiment varies ONE factor and holds the others at `defaults`.
+# Neural entries run when their models can be downloaded (pip install "scholarrag[neural]");
+# otherwise they are reported as "skipped" in REPORT.md.
+
+corpus: data/corpus/papers.jsonl
+qa: data/eval/qa.jsonl
+router_data: data/eval/router.jsonl
+output_dir: benchmarks/results
+top_k: 10
+
+defaults:
+  chunker: section
+  chunker_params: {chunk_size: 900, overlap: 120}
+  embedder: lsa
+
+experiments:
+  chunking:
+    - {name: fixed-64w, chunker: fixed, params: {chunk_size: 64, overlap: 16}}
+    - {name: fixed-128w, chunker: fixed, params: {chunk_size: 128, overlap: 32}}
+    - {name: fixed-256w, chunker: fixed, params: {chunk_size: 256, overlap: 48}}
+    - {name: recursive-600c, chunker: recursive, params: {chunk_size: 600, overlap: 100}}
+    - {name: recursive-1200c, chunker: recursive, params: {chunk_size: 1200, overlap: 150}}
+    - {name: sentence-3/2, chunker: sentence, params: {window: 3, stride: 2}}
+    - {name: semantic-p80, chunker: semantic, params: {breakpoint_percentile: 80, max_words: 220}}
+    - {name: section-900c, chunker: section, params: {chunk_size: 900, overlap: 120}}
+
+  embeddings:
+    - hashing
+    - lsa
+    - st:all-minilm-l6-v2
+    - st:bge-small-en-v1.5
+    - st:e5-large-v2
+    - st:bge-m3
+    - st:qwen3-embedding-0.6b
+
+  retrieval:
+    - {name: bm25, mode: bm25}
+    - {name: dense-lsa, mode: dense}
+    - {name: hybrid-rrf, mode: hybrid, fusion: rrf}
+    - {name: hybrid-dbsf, mode: hybrid, fusion: dbsf, alpha: 0.5}
+    - {name: convex alpha=0.0, mode: hybrid, fusion: convex, alpha: 0.0}
+    - {name: convex alpha=0.3, mode: hybrid, fusion: convex, alpha: 0.3}
+    - {name: convex alpha=0.5, mode: hybrid, fusion: convex, alpha: 0.5}
+    - {name: convex alpha=0.7, mode: hybrid, fusion: convex, alpha: 0.7}
+    - {name: convex alpha=1.0, mode: hybrid, fusion: convex, alpha: 1.0}
+
+  vector_stores: [numpy, faiss-flat, faiss-hnsw, chroma, qdrant]
+
+  rerankers:
+    - none
+    - lexical
+    - ce:ms-marco-minilm-l6
+    - ce:bge-reranker-v2-m3
+    - ce:gte-reranker-modernbert-base
+  rerank_candidates: 30
+
+  router: true
+  router_folds: 5

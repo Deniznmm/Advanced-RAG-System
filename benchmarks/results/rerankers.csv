@@ -1,0 +1,6 @@
+config,status,candidate_k,evidence@1,evidence@3,evidence@5,hit@1,hit@10,hit@3,hit@5,latency_p50_ms,latency_p95_ms,map@10,mrr@10,name,ndcg@10,ndcg@10[lexical],ndcg@10[paraphrase],passage_mrr@10,reason,recall@1,recall@10,recall@3,recall@5
+rerank:none,ok,30,0.8611,0.9722,1.0,0.9444,1.0,0.9722,1.0,0.0173,0.0324,0.9492,0.9646,none,0.964,0.9836,0.9312,0.9229,,0.9109,0.9919,0.9537,0.985
+rerank:lexical,ok,30,0.8194,0.9583,0.9861,0.9028,1.0,0.9722,1.0,1.3809,1.5566,0.9261,0.9438,lexical,0.9476,0.9754,0.9012,0.8958,,0.8692,0.9919,0.9468,0.985
+ce:ms-marco-minilm-l6,skipped,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use cross-encoder rerankers,,,,
+ce:bge-reranker-v2-m3,skipped,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use cross-encoder rerankers,,,,
+ce:gte-reranker-modernbert-base,skipped,,,,,,,,,,,,,,,,,,ImportError: pip install 'scholarrag[neural]' to use cross-encoder rerankers,,,,

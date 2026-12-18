@@ -1,0 +1,29 @@
+# Default configuration: fully offline, runs anywhere (CI, laptops, air-gapped machines).
+chunking:
+  strategy: section          # structure-aware: split on paper sections, then recursively
+  params: {chunk_size: 900, overlap: 120}
+
+retrieval:
+  mode: hybrid               # bm25 | dense | hybrid
+  embedder: lsa              # offline latent-semantic embedder
+  vector_store: faiss        # numpy | faiss | faiss-hnsw | chroma | qdrant
+  fusion: rrf                # rrf | convex | dbsf
+  alpha: 0.5
+  rrf_k: 60
+  candidate_k: 50
+  top_k: 5
+
+reranker:
+  model: none                # none | lexical | llm | ce:<model>
+  candidate_k: 30
+
+router:
+  enabled: true
+  train_data: data/eval/router.jsonl
+  use_llm_probe: false
+
+llm:
+  provider: offline          # offline | ollama | openai | anthropic | vllm | openrouter
+  model: null
+  temperature: 0.0
+  max_tokens: 800

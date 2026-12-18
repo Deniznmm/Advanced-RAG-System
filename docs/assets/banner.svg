@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#121a3a"/>
+      <stop offset="1" stop-color="#1b1446"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cc4ff"/>
+      <stop offset="0.5" stop-color="#b9a7ff"/>
+      <stop offset="1" stop-color="#ff9fd2"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#338ced" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#9887ef" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#6a4ce2" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6a4ce2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <style>
+      .node{fill:#ffffff;fill-opacity:.06;stroke:#ffffff;stroke-opacity:.18}
+      .lbl{fill:#e8ecff;font-size:13px;font-weight:600;text-anchor:middle}
+      .sub{fill:#9aa4c7;font-size:11px;text-anchor:middle}
+      .dot{animation:move 3.2s linear infinite}
+      @keyframes move{from{transform:translateX(0)}to{transform:translateX(860px)}}
+    </style>
+  </defs>
+  <rect width="1200" height="380" fill="url(#bg)"/>
+  <rect width="1200" height="380" fill="url(#grid)"/>
+  <rect width="1200" height="380" fill="url(#glow)"/>
+
+  <text x="70" y="112" font-size="64" font-weight="800" fill="url(#title)" letter-spacing="-1">ScholarRAG</text>
+  <text x="72" y="152" font-size="22" fill="#d6dcf5" font-weight="500">Advanced Retrieval-Augmented Generation for Scientific Literature</text>
+  <text x="72" y="182" font-size="15" fill="#9aa4c7">Hybrid search · Reranking · Adaptive retrieval · Paper insight extraction · Reproducible benchmarks</text>
+
+  <!-- pipeline -->
+  <line x1="120" y1="290" x2="1080" y2="290" stroke="url(#flow)" stroke-width="3"/>
+  <circle class="dot" cx="120" cy="290" r="5" fill="#7cc4ff"/>
+  <circle class="dot" cx="120" cy="290" r="4" fill="#ff9fd2" style="animation-delay:1.6s"/>
+
+  <g>
+    <rect class="node" x="60" y="252" width="140" height="76" rx="14"/>
+    <text class="lbl" x="130" y="285">Query</text><text class="sub" x="130" y="305">question</text>
+  </g>
+  <g>
+    <rect class="node" x="250" y="252" width="160" height="76" rx="14" style="stroke:#f2a600;stroke-opacity:.7"/>
+    <text class="lbl" x="330" y="285">Adaptive Router</text><text class="sub" x="330" y="305">retrieve · parametric · abstain</text>
+  </g>
+  <g>
+    <rect class="node" x="460" y="252" width="150" height="76" rx="14" style="stroke:#338ced;stroke-opacity:.8"/>
+    <text class="lbl" x="535" y="285">Hybrid Search</text><text class="sub" x="535" y="305">BM25 ⊕ dense (RRF)</text>
+  </g>
+  <g>
+    <rect class="node" x="660" y="252" width="140" height="76" rx="14" style="stroke:#00b894;stroke-opacity:.8"/>
+    <text class="lbl" x="730" y="285">Reranker</text><text class="sub" x="730" y="305">cross-encoder</text>
+  </g>
+  <g>
+    <rect class="node" x="850" y="252" width="140" height="76" rx="14" style="stroke:#ee7fac;stroke-opacity:.8"/>
+    <text class="lbl" x="920" y="285">LLM</text><text class="sub" x="920" y="305">grounded + cited</text>
+  </g>
+  <g>
+    <rect class="node" x="1030" y="252" width="120" height="76" rx="14"/>
+    <text class="lbl" x="1090" y="285">Answer</text><text class="sub" x="1090" y="305">[1][3]</text>
+  </g>
+</svg>
