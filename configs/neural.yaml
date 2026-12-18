@@ -14,8 +14,8 @@ retrieval:
   top_k: 6
 
 reranker:
-  model: ce:bge-reranker-v2-m3           # alternatives: ce:gte-reranker-modernbert-base, llm
-  candidate_k: 40
+  model: ce:gte-reranker-modernbert-base # best in our neural benchmark; alternatives: ce:bge-reranker-v2-m3, llm
+  candidate_k: 30
 
 router:
   enabled: true

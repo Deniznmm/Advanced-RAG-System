@@ -113,7 +113,7 @@ sequenceDiagram
 All numbers below are produced by `scholarrag benchmark` on the bundled corpus
 (**30 landmark RAG / IR papers, 72 labelled queries**, half of them deliberately **paraphrased** to avoid the papers' wording) and are fully reproducible in ~10 seconds on a laptop CPU.
 They use the **offline** backends (BM25, LSA embeddings) so the repository works with zero downloads;
-the [neural benchmark](#-neural-benchmark) adds Qwen3 / BGE / E5 embeddings and cross-encoder rerankers.
+the [neural benchmark](#-neural-benchmark--embeddings--cross-encoder-rerankers) adds Qwen3 / BGE / E5 / ModernBERT embeddings and cross-encoder rerankers.
 
 **Metrics.** Paper-level `nDCG@10`; **passage-level** `MRR@10` and `Evidence@k` — a chunk counts only if it comes from a relevant paper *and* contains the answer — which is far stricter and is what an LLM actually needs.
 
@@ -175,29 +175,59 @@ the [neural benchmark](#-neural-benchmark) adds Qwen3 / BGE / E5 embeddings and 
 <details>
 <summary><b>🔎 What the results say (click)</b></summary>
 
-1. **Paraphrased queries are the hard case.** Every retriever loses roughly 5–6 nDCG points when the question avoids the paper's vocabulary — the classic *vocabulary mismatch* problem. This is precisely the gap neural embeddings and cross-encoders close (see the neural benchmark).
+1. **Paraphrased queries are the hard case.** Every retriever loses roughly 5–6 nDCG points when the question avoids the paper's vocabulary — the classic *vocabulary mismatch* problem. Cross-encoders close most of this gap (see the neural benchmark).
 2. **Hybrid fusion is the safest default.** The best configurations are hybrids, and none of the hybrids is significantly worse than BM25 (paired permutation test, all p > 0.2), while a single retriever can fail badly on the other query type. With a small, title-rich corpus BM25 is already strong — consistent with the BEIR finding that BM25 is a hard-to-beat zero-shot baseline.
 3. **Chunk size matters more than chunking cleverness.** Passage-level MRR varies from 0.85 to 0.98 across strategies, mostly driven by chunk length; *larger chunks contain the answer more often but cost more LLM context*. Section-aware chunking offers a strong quality-per-context-word trade-off and never cuts a sentence mid-section.
 4. **Vector DB choice is about operations, not quality** at this scale: all stores return exactly the same neighbours; latency differs by two orders of magnitude (in-process FAISS vs. client/server-style APIs). Qdrant and Chroma buy you persistence, filtering and horizontal scaling.
-5. **A feature-based reranker cannot beat a hybrid retriever that already uses the same lexical signals** — the lexical reranker is slightly worse. Reranking pays off when the reranker sees *something new*: full query–passage attention (cross-encoders) or an LLM's judgment.
+5. **A feature-based reranker cannot beat a hybrid retriever that already uses the same lexical signals** — the lexical reranker is slightly worse. Reranking pays off when the reranker sees *something new*: full query–passage attention — the neural benchmark shows cross-encoders adding up to +6 points of passage MRR.
 6. **Adaptive retrieval is a large, cheap win**: a 17-feature linear model adds +35 points of accuracy over always-retrieve RAG and saves ~45 % of retrieval calls.
 
 </details>
 
 Full tables, CSVs and raw JSON: [`benchmarks/results/`](benchmarks/results/REPORT.md).
 
-### 🧠 Neural benchmark
+### 🧠 Neural benchmark — embeddings & cross-encoder rerankers
 
-The neural configuration ([`configs/benchmark_neural.yaml`](configs/benchmark_neural.yaml)) benchmarks
-`all-MiniLM-L6-v2`, `bge-small-en-v1.5`, `e5-large-v2`, `gte-modernbert-base`, `bge-m3`, `Qwen3-Embedding-0.6B`
-and the cross-encoders `ms-marco-MiniLM-L6`, `bge-reranker-base`, `bge-reranker-v2-m3`, `gte-reranker-modernbert-base`.
+Run on a GitHub Actions CPU runner by the [`neural-benchmark`](.github/workflows/neural-benchmark.yml) workflow
+(same corpus, same queries; full report in [`benchmarks/results_neural/`](benchmarks/results_neural/REPORT.md)).
 
-```bash
-make benchmark-neural          # locally (downloads models from the Hugging Face Hub)
-```
+<table>
+<tr>
+<td width="50%"><img src="benchmarks/results_neural/figures/rerankers.png" alt="Neural rerankers"></td>
+<td width="50%"><img src="benchmarks/results_neural/figures/embeddings.png" alt="Neural embeddings"></td>
+</tr>
+</table>
 
-…or open **Actions → Neural benchmark → Run workflow**: a CPU runner executes it and commits the results to
-[`benchmarks/results_neural/`](benchmarks/results_neural/).
+**🎯 Rerankers** (hybrid RRF top-30 → reranked top-10)
+
+| Reranker | nDCG@10 | Passage MRR@10 | Evidence@1 | Δ nDCG vs. BM25 | p-value | CPU latency / query |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| none (hybrid RRF) | 0.965 | 0.917 | 0.861 | −0.001 | 0.90 | <0.1 ms |
+| lexical (offline features) | 0.956 | 0.905 | 0.833 | −0.010 | 0.25 | 1 ms |
+| ms-marco-MiniLM-L6 | 0.989 | 0.963 | 0.944 | +0.022 | 0.06 | 0.4 s |
+| bge-reranker-base | 0.981 | 0.925 | 0.875 | +0.015 | 0.34 | 3.4 s |
+| bge-reranker-v2-m3 | 0.994 | 0.949 | 0.903 | +0.027 | 0.07 | 12.0 s |
+| **gte-reranker-modernbert-base** | **1.000** | **0.979** | **0.958** | **+0.034** | **0.017** | 4.0 s |
+
+**🧬 Embedding models** (dense-only retrieval)
+
+| Embedder | Dim | nDCG@10 | Passage MRR@10 | Recall@5 | nDCG@10 (paraphrased) | Query latency (CPU) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| LSA (offline, corpus-fitted) | 61 | 0.962 | **0.909** | 0.971 | 0.925 | 0.7 ms |
+| all-MiniLM-L6-v2 | 384 | 0.891 | 0.812 | 0.964 | 0.864 | 5 ms |
+| bge-small-en-v1.5 | 384 | 0.921 | 0.858 | 0.941 | 0.850 | 11 ms |
+| e5-large-v2 | 1024 | 0.939 | 0.876 | 0.978 | 0.885 | 130 ms |
+| gte-modernbert-base | 768 | 0.939 | 0.865 | 0.992 | 0.921 | 23 ms |
+| bge-m3 | 1024 | 0.948 | 0.894 | 0.995 | 0.910 | 125 ms |
+| **Qwen3-Embedding-0.6B** | 1024 | **0.966** | 0.868 | **0.997** | **0.937** | 86 ms |
+
+**Takeaways.**
+1. **Cross-encoders deliver the largest single quality gain in the pipeline**: the ModernBERT reranker lifts passage-level MRR from 0.917 to **0.979** and puts the answer-bearing passage at rank 1 for **95.8 %** of queries — the only improvement over BM25 that is statistically significant (p = 0.017). The 22M-parameter MiniLM recovers about three-quarters of that gain at a tenth of the latency.
+2. **Qwen3-Embedding-0.6B is the strongest embedder**, best on paper-level nDCG, Recall@5 and paraphrased queries; among dense models, newer generations (Qwen3, BGE-M3, ModernBERT) clearly beat older ones (MiniLM, BGE-small).
+3. **On a small, homogeneous corpus, a corpus-fitted LSA model is a surprisingly strong baseline** — a useful reminder to benchmark on *your* data before paying for large models.
+4. **Recommended production stack:** hybrid BM25 + Qwen3-Embedding → `gte-reranker-modernbert-base` on the top 30 → LLM, with the adaptive router in front ([`configs/neural.yaml`](configs/neural.yaml)).
+
+Re-run it any time from **Actions → Neural benchmark → Run workflow**, or locally with `make benchmark-neural`.
 
 ---
 
@@ -300,7 +330,7 @@ Every component is selected by a short spec string, so experiments are a YAML ed
 ```yaml
 chunking:  {strategy: section, params: {chunk_size: 1200, overlap: 150}}
 retrieval: {mode: hybrid, embedder: st:qwen3-embedding-0.6b, vector_store: qdrant, fusion: rrf, top_k: 6}
-reranker:  {model: ce:bge-reranker-v2-m3, candidate_k: 40}
+reranker:  {model: ce:gte-reranker-modernbert-base, candidate_k: 30}
 router:    {enabled: true, use_llm_probe: true}
 llm:       {provider: ollama, model: qwen3:8b}
 ```
