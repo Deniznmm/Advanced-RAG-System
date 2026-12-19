@@ -29,6 +29,18 @@
 
 ---
 
+## 🎬 Video overview
+
+<p align="center">
+  <a href="docs/assets/scholarrag-overview.mp4">
+    <img src="docs/assets/scholarrag-preview.gif" alt="ScholarRAG video overview (click for the full 90-second video)" width="88%">
+  </a>
+  <br>
+  <sub>▶️ <a href="docs/assets/scholarrag-overview.mp4"><b>Watch the full 90-second overview (MP4)</b></a> — the problem, architecture, adaptive routing, hybrid search, reranking, paper insights and benchmark results. Rendered from code: <a href="docs/video/make_video.py"><code>docs/video/make_video.py</code></a>.</sub>
+</p>
+
+---
+
 ## ✨ Highlights
 
 ScholarRAG is one cohesive system that implements five advanced RAG capabilities, each as a swappable, tested and benchmarked component:
